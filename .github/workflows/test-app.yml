@@ -3,7 +3,7 @@ name: Test app
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", ".github/ISSUE_TEMPLATE/**"]
+    paths-ignore: [".github/workflows/app-store.yml", ".github/workflows/store-file.yml", "**.md", ".github/ISSUE_TEMPLATE/**"]
   workflow_dispatch:
 permissions:
   contents: write

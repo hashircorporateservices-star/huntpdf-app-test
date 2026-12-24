@@ -1,0 +1,33 @@
+# Signs the iPhone and iPad app with the owner's Apple account and sends it to App Store Connect (TestFlight).
+# Started by hand. Needs four secrets in Settings > Secrets and variables > Actions:
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the text of the .p8 file; the key needs the Admin role)
+# Without them it only checks that the app can be packed.
+name: App Store
+on: { workflow_dispatch: , push: { paths: [".github/workflows/app-store.yml"] } }
+permissions: { contents: read }
+jobs:
+  upload:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run sync
+      - name: Pack the app
+        run: |
+          cd ios/App
+          xcodebuild archive -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/HuntPDF.xcarchive" CURRENT_PROJECT_VERSION=$((100 + GITHUB_RUN_NUMBER)) CODE_SIGNING_ALLOWED=NO -quiet
+          P="$RUNNER_TEMP/HuntPDF.xcarchive/Products/Applications/App.app"; for k in CFBundleIdentifier CFBundleShortVersionString CFBundleVersion MinimumOSVersion DTSDKName; do echo "$k $(plutil -extract $k raw "$P/Info.plist")"; done
+          ls "$P/PrivacyInfo.xcprivacy" "$P/Assets.car"
+      - name: Sign it and send it to Apple
+        if: github.event_name == 'workflow_dispatch'
+        env: { TEAM: "${{ secrets.APPLE_TEAM_ID }}", KEY: "${{ secrets.ASC_KEY_ID }}", ISSUER: "${{ secrets.ASC_ISSUER_ID }}", P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: |
+          [ -n "$TEAM" ] && [ -n "$KEY" ] && [ -n "$ISSUER" ] && [ -n "$P8" ] || { echo "The four Apple secrets are not set yet."; exit 1; }
+          umask 077; printf '%s\n' "$P8" > "$RUNNER_TEMP/key.p8"
+          cat > "$RUNNER_TEMP/export.plist" <<X
+          <?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>signingStyle</key><string>automatic</string><key>teamID</key><string>$TEAM</string><key>uploadSymbols</key><true/></dict></plist>
+          X
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/HuntPDF.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY" -authenticationKeyIssuerID "$ISSUER"
+          rm -f "$RUNNER_TEMP/key.p8"

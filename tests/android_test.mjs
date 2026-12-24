@@ -88,7 +88,7 @@ try {
       for (let t = 1; ; t++) try { // Android may restart the app once more while it is still settling into the new language
         adb("shell", "am", "start", "-W", "-n", ACT); p = await attach(); await p.waitForSelector(".hero"); await wait(2); shot("lang-" + l);
         [got, dir, h] = await p.evaluate(() => [document.documentElement.lang, document.documentElement.dir, document.querySelector("h2").innerText]); break;
-      } catch (e) { if (t === 3) throw e; await wait(10); [device] = await _android.devices({ omitDriverInstall: true }); }
+      } catch (e) { if (t === 8) throw e; await wait(15); [device] = await _android.devices({ omitDriverInstall: true }); }
       assert.equal(got, tag, `phone ${l}`); say("phone set to", l, "-> app opens in", got, dir + ":", h);
     }
   }

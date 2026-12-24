@@ -1,6 +1,6 @@
 # Makes the unsigned Google Play file. It goes to a draft release that only the owner can see, and is signed privately.
 name: Store file
-on: { workflow_dispatch: , push: { paths: [".github/workflows/store-file.yml"] } }
+on: { workflow_dispatch: , push: { paths: ["package.json"] } }
 permissions: { contents: write }
 jobs:
   aab:
