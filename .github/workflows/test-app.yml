@@ -35,7 +35,7 @@ jobs:
           for d in "phone pixel_7" "tablet pixel_tablet"; do set -- $d; echo no | avdmanager -s create avd -n $1 -k "$IMG" -d $2; echo "disk.dataPartition.size=3G" >> "$ANDROID_AVD_HOME/$1.avd/config.ini"; done
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift; df -h / | tail -1
           mkdir -p shots samples && python3 tests/make_samples.py samples
-          for d in phone tablet; do
+          for d in tablet phone; do
             (emulator -avd $d -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 > emu-$d.log 2>&1 &)
             timeout 180 adb wait-for-device || { tail -30 emu-$d.log; exit 1; }; timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'; sleep 15
             if [ $d = phone ]; then adb install out/HuntPDF-test.apk; timeout 500 node tests/release_test.mjs || echo release >> failed; adb uninstall com.huntpdf.app; fi
