@@ -358,6 +358,543 @@
           }
         }
       }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF solo escucha cuando pulsas el micrófono, para abrir la herramienta que pides."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF solo escucha cuando tocas el micrófono, para abrir la herramienta que pides."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF solo escucha cuando tocas el micrófono, para abrir la herramienta que pides."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF n'écoute que lorsque vous touchez le micro, pour ouvrir l'outil demandé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF hört nur zu, wenn du auf das Mikrofon tippst, um das gewünschte Werkzeug zu öffnen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF ascolta solo quando tocchi il microfono, per aprire lo strumento che chiedi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O HuntPDF só ouve quando você toca no microfone, para abrir a ferramenta que você pedir."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O HuntPDF só ouve quando toca no microfone, para abrir a ferramenta que pedir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF luistert alleen als je op de microfoon tikt, om de gevraagde tool te openen."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF lyssnar bara när du trycker på mikrofonen, för att öppna verktyget du ber om."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF słucha tylko po naciśnięciu mikrofonu, aby otworzyć wybrane narzędzie."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF poslouchá jen po stisknutí mikrofonu, aby otevřel nástroj, který chcete."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF слушает, только когда вы нажимаете на микрофон, чтобы открыть нужный инструмент."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF, istediğiniz aracı açmak için yalnızca mikrofona bastığınızda dinler."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستمع HuntPDF فقط عندما تضغط على الميكروفون، ليفتح الأداة التي تطلبها."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF فقط وقتی میکروفون را می‌زنید گوش می‌دهد تا ابزار دلخواهتان را باز کند."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF صرف تب سنتا ہے جب آپ مائیکروفون دباتے ہیں، تاکہ آپ کا بتایا ہوا ٹول کھلے۔"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF तभी सुनता है जब आप माइक्रोफ़ोन दबाते हैं, ताकि आपका बताया टूल खुले।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি মাইক্রোফোনে চাপলেই শুধু HuntPDF শোনে, যাতে আপনার চাওয়া টুলটি খোলে।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDFは、マイクを押したときだけ音声を聞き、ご希望のツールを開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF는 마이크를 누를 때만 듣고, 말한 도구를 엽니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有在您按下麦克风时，HuntPDF 才会聆听，以打开您要的工具。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有在您按下麥克風時，HuntPDF 才會聆聽，以開啟您要的工具。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF ฟังเฉพาะเมื่อคุณกดไมโครโฟน เพื่อเปิดเครื่องมือที่คุณขอ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF chỉ nghe khi bạn nhấn micrô, để mở công cụ bạn yêu cầu."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF hanya mendengarkan saat Anda menekan mikrofon, untuk membuka alat yang Anda minta."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF hanya mendengar apabila anda menekan mikrofon, untuk membuka alat yang anda minta."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakikinig lang ang HuntPDF kapag pinindot mo ang mikropono, para buksan ang tool na hiningi mo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF listens only when you press the microphone, to open the tool you ask for."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple convierte tus palabras en texto para que HuntPDF abra la herramienta que pides."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple convierte tus palabras en texto para que HuntPDF abra la herramienta que pides."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple convierte tus palabras en texto para que HuntPDF abra la herramienta que pides."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple transforme vos paroles en texte pour que HuntPDF ouvre l'outil demandé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple macht aus deinen Worten Text, damit HuntPDF das gewünschte Werkzeug öffnen kann."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple trasforma le tue parole in testo così HuntPDF può aprire lo strumento che chiedi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Apple transforma suas palavras em texto para o HuntPDF abrir a ferramenta que você pedir."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Apple transforma as suas palavras em texto para o HuntPDF abrir a ferramenta que pedir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple zet je woorden om in tekst zodat HuntPDF de gevraagde tool kan openen."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple gör om dina ord till text så att HuntPDF kan öppna verktyget du ber om."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple zamienia Twoje słowa na tekst, aby HuntPDF mógł otworzyć wybrane narzędzie."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple převede vaše slova na text, aby HuntPDF otevřel nástroj, který chcete."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple превращает ваши слова в текст, чтобы HuntPDF открыл нужный инструмент."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple, HuntPDF'in istediğiniz aracı açabilmesi için sözlerinizi metne çevirir."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحوّل Apple كلماتك إلى نص ليفتح HuntPDF الأداة التي تطلبها."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple گفته شما را به متن تبدیل می‌کند تا HuntPDF ابزار دلخواهتان را باز کند."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple آپ کے الفاظ کو متن میں بدلتا ہے تاکہ HuntPDF آپ کا بتایا ہوا ٹول کھول سکے۔"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple आपके शब्दों को टेक्स्ट में बदलता है ताकि HuntPDF आपका बताया टूल खोल सके।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple আপনার কথা লেখায় বদলায়, যাতে HuntPDF আপনার চাওয়া টুলটি খোলে।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appleが音声を文字に変換し、HuntPDFがご希望のツールを開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple이 말을 글자로 바꾸면 HuntPDF가 말한 도구를 엽니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 会把您的话转成文字，让 HuntPDF 打开您要的工具。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 會把您的話轉成文字，讓 HuntPDF 開啟您要的工具。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple แปลงคำพูดของคุณเป็นข้อความ เพื่อให้ HuntPDF เปิดเครื่องมือที่คุณขอ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple chuyển lời nói của bạn thành văn bản để HuntPDF mở công cụ bạn yêu cầu."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple mengubah ucapan Anda menjadi teks agar HuntPDF bisa membuka alat yang Anda minta."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple menukar kata-kata anda kepada teks supaya HuntPDF dapat membuka alat yang anda minta."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagawang text ng Apple ang sinabi mo para mabuksan ng HuntPDF ang tool na hiningi mo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple turns your words into text so HuntPDF can open the tool you ask for."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF usa Face ID solo para abrir la app cuando activas el bloqueo."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF usa Face ID solo para abrir la app cuando activas el bloqueo."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF usa Face ID solo para abrir la app cuando activas el bloqueo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF utilise Face ID uniquement pour ouvrir l'app lorsque le verrouillage est activé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF nutzt Face ID nur, um die App zu öffnen, wenn die App-Sperre an ist."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF usa Face ID solo per aprire l'app quando attivi il blocco app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O HuntPDF usa o Face ID só para abrir o app quando o bloqueio do app está ligado."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O HuntPDF usa o Face ID apenas para abrir a aplicação quando o bloqueio está ligado."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF gebruikt Face ID alleen om de app te openen als app-vergrendeling aanstaat."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF använder Face ID bara för att öppna appen när applåset är på."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF używa Face ID tylko do otwierania aplikacji, gdy włączona jest blokada."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF používá Face ID jen k otevření aplikace, když zapnete zámek aplikace."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF использует Face ID только для открытия приложения, когда включена блокировка."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF, Face ID'yi yalnızca uygulama kilidi açıkken uygulamayı açmak için kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم HuntPDF بصمة الوجه فقط لفتح التطبيق عند تشغيل قفل التطبيق."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF از Face ID فقط برای باز کردن برنامه هنگام روشن بودن قفل برنامه استفاده می‌کند."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایپ لاک آن ہونے پر HuntPDF صرف ایپ کھولنے کے لیے Face ID استعمال کرتا ہے۔"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप लॉक चालू होने पर ही HuntPDF ऐप खोलने के लिए Face ID का उपयोग करता है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অ্যাপ লক চালু করলে শুধু অ্যাপ খুলতে HuntPDF Face ID ব্যবহার করে।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDFは、アプリのロックがオンのとき、アプリを開くためだけにFace IDを使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF는 앱 잠금을 켰을 때 앱을 여는 데만 Face ID를 사용합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在您开启应用锁时，HuntPDF 才使用面容 ID 打开应用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有在您開啟應用程式鎖時，HuntPDF 才使用 Face ID 開啟 App。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF ใช้ Face ID เพื่อเปิดแอปเมื่อคุณเปิดล็อกแอปเท่านั้น"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF chỉ dùng Face ID để mở ứng dụng khi bạn bật khóa ứng dụng."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF memakai Face ID hanya untuk membuka aplikasi saat kunci aplikasi aktif."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF menggunakan Face ID hanya untuk membuka aplikasi apabila kunci aplikasi dihidupkan."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagamit lang ng HuntPDF ang Face ID para buksan ang app kapag naka-on ang App lock."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF uses Face ID only to open the app when you switch on App lock."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

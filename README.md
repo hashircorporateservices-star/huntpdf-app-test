@@ -25,6 +25,7 @@ Open [Issues](../../issues/new/choose) and pick **Report a problem**. No GitHub 
 - Lock a PDF with a password and open it again
 - Use the app with the internet off
 - Close the app in the middle of a job and open it again
+- Press the microphone in the search box and say what you want to do
 - Your own language, large letters and dark mode
 
 ## What is in this project

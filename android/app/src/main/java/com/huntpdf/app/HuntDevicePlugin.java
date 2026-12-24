@@ -16,6 +16,7 @@ import android.print.PrintDocumentAdapter;
 import android.print.PrintDocumentInfo;
 import android.print.PrintManager;
 import android.provider.OpenableColumns;
+import android.speech.RecognizerIntent;
 import android.view.WindowManager;
 import android.webkit.MimeTypeMap;
 import androidx.activity.result.ActivityResult;
@@ -280,6 +281,56 @@ public class HuntDevicePlugin extends Plugin {
             else getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
             call.resolve();
         });
+    }
+
+    /* Voice orders: the phone's own speech window listens and hands over the words. HuntPDF needs no microphone permission and never gets the sound. */
+
+    private static Intent speech(PluginCall call) {
+        String lang = call.getString("lang", "en");
+        return new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang)
+            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+            .putExtra(RecognizerIntent.EXTRA_PROMPT, call.getString("prompt", "HuntPDF"));
+    }
+
+    @PluginMethod
+    public void canHear(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("ok", speech(call).resolveActivity(getContext().getPackageManager()) != null);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void hear(PluginCall call) {
+        try {
+            startActivityForResult(call, speech(call), "heardAll");
+        } catch (android.content.ActivityNotFoundException | SecurityException e) {
+            call.reject("off");
+        }
+    }
+
+    @ActivityCallback
+    private void heardAll(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        if (result.getResultCode() == Activity.RESULT_CANCELED) {
+            call.reject("stopped");
+            return;
+        }
+        ArrayList<String> said = result.getData() == null ? null : result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+        if (result.getResultCode() != Activity.RESULT_OK && result.getResultCode() != RecognizerIntent.RESULT_NO_MATCH) {
+            call.reject("off");
+            return;
+        }
+        JSObject r = new JSObject();
+        r.put("said", said == null ? new JSArray() : new JSArray(said));
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void stopHearing(PluginCall call) {
+        call.resolve(); // the phone's window has its own way out
     }
 
     private static void pump(InputStream in, OutputStream out) throws IOException {

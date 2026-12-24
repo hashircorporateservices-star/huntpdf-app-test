@@ -91,6 +91,10 @@
 	<false/>
 	<key>NSFaceIDUsageDescription</key>
 	<string>HuntPDF uses Face ID only to open the app when you switch on App lock.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>HuntPDF listens only when you press the microphone, to open the tool you ask for.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Apple turns your words into text so HuntPDF can open the tool you ask for.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>HuntPDF uses the camera to scan paper documents and take photos you turn into PDFs.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
