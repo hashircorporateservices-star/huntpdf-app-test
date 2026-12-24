@@ -1,0 +1,82 @@
+# Makes the HuntPDF test app for Android and iPhone and tries it on real Android and iOS systems.
+name: Test app
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", ".github/ISSUE_TEMPLATE/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: test-app, cancel-in-progress: true }
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle, cache-dependency-path: android/**/*.gradle }
+      - run: npm ci
+      - run: npm run sync
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - run: cd android && ./gradlew --no-daemon -q assembleDebug assembleRelease bundleRelease
+      - run: mkdir -p out && keytool -genkeypair -keystore test.keystore -storepass testing -alias test -dname CN=HuntPDF-test -keyalg RSA -validity 3650 && $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner sign --ks test.keystore --ks-pass pass:testing --out out/HuntPDF-test.apk android/app/build/outputs/apk/release/app-release-unsigned.apk && cp android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/bundle/release/*.aab out/ && ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: out }
+      - name: Test on a real Android system
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          pip install -q reportlab pillow; npm i --no-save --silent playwright @playwright/test; sudo apt-get install -y -qq qpdf poppler-utils > /dev/null
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          export ANDROID_AVD_HOME="$HOME/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          IMG="system-images;android-35;google_apis;x86_64"; yes | sdkmanager "$IMG" emulator platform-tools > /dev/null
+          for d in "phone pixel_7" "tablet pixel_tablet"; do set -- $d; echo no | avdmanager -s create avd -n $1 -k "$IMG" -d $2; echo "disk.dataPartition.size=3G" >> "$ANDROID_AVD_HOME/$1.avd/config.ini"; done
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift; df -h / | tail -1
+          mkdir -p shots samples && python3 tests/make_samples.py samples
+          for d in phone tablet; do
+            (emulator -avd $d -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 > emu-$d.log 2>&1 &)
+            timeout 180 adb wait-for-device || { tail -30 emu-$d.log; exit 1; }; timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'; sleep 15
+            if [ $d = phone ]; then adb install out/HuntPDF-test.apk; timeout 500 node tests/release_test.mjs || echo release >> failed; adb uninstall com.huntpdf.app; fi
+            adb install -r out/app-debug.apk
+            timeout 1200 node tests/android_test.mjs $d || echo "$d" >> failed
+            adb logcat -d | grep -E "FATAL EXCEPTION| E AndroidRuntime| E Capacitor" | tail -20 || true; adb logcat -d | grep -B3 -A25 "FATAL EXCEPTION" | head -60 || true
+            adb emu kill; sleep 8; rm -rf "$ANDROID_AVD_HOME/$d.avd"
+          done
+          [ ! -f failed ]
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: android-screens, path: shots }
+      - name: Put the test app on the Releases page
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=v$(node -p 'require("./package.json").version')-test.${{ github.run_number }}
+          gh release create "$V" out/HuntPDF-test.apk --title "HuntPDF test app $V" --notes "Test app for Android phones and tablets. It is not the final store version. If you find a problem, please report it under Issues, and do not attach private documents."
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: package-lock.json }
+      - run: npm ci
+      - run: npm run sync
+      - name: Build for iPhone and iPad
+        run: |
+          xcodebuild -version
+          cd ios/App && xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build -quiet CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build -quiet CODE_SIGNING_ALLOWED=NO build
+      - name: Use it on an iPhone and an iPad
+        run: |
+          mkdir -p shots samples; APP="$PWD/ios/App/build/Build/Products/Debug-iphonesimulator/App.app"
+          brew install -q qpdf poppler coreutils > /dev/null; pip3 install -q --break-system-packages reportlab pillow "pypdf[crypto]"; python3 tests/make_samples.py samples
+          ls -d "$APP"/*.lproj | wc -l; plutil -p "$APP/ar.lproj/InfoPlist.strings"
+          # the store build: what Apple reads when it is uploaded
+          R=ios/App/build/Build/Products/Release-iphoneos/App.app; plutil -p $R/Info.plist | grep -E "DTSDKName|DTXcode |MinimumOS|ShortVersion|CFBundleVersion|UIDeviceFamily|CFBundleIcon"; ls $R; find $R -name "PrivacyInfo.xcprivacy"; du -sh $R; ls $R/Frameworks 2>/dev/null || true
+          for k in iPhone iPad; do timeout 1500 bash tests/ios_test.sh $k "$APP" || echo $k >> failed; done
+          [ ! -f failed ]
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ios-screens, path: shots }

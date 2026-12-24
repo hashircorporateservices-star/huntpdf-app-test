@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1e4a" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>HuntPDF</title>
+  <script type="module" crossorigin src="./assets/index-BMiS-syz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BeGLMtca.css">
+</head>
+<body><div id="app"></div>
+<script>
+  // a new version that does not show the app within 15 seconds is dropped, and the version from the store opens (src/live.ts)
+  try { if (localStorage.getItem("hp-live-try")) setTimeout(function () {
+    if (document.getElementById("app").firstChild) return;
+    localStorage.removeItem("hp-live-try"); localStorage.setItem("hp-live-bad", "1");
+    Capacitor.nativePromise("WebView", "setServerAssetPath", { path: "public" });
+  }, 15000); } catch (e) { /* private window */ }
+</script></body>
+</html>

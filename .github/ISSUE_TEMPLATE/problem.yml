@@ -1,0 +1,27 @@
+name: Report a problem
+description: Something does not work in the HuntPDF app
+title: "Problem: "
+body:
+  - type: markdown
+    attributes: { value: "**This page is public.** Do not attach private documents or passwords." }
+  - type: input
+    id: device
+    attributes: { label: Your device, placeholder: "Samsung Galaxy A54, Android 15 / iPhone 14, iOS 26" }
+    validations: { required: true }
+  - type: dropdown
+    id: how
+    attributes: { label: "How do you use the app?", options: ["In the browser (huntpdf.com/app)", "Added to the home screen", "Android test file (APK)"] }
+    validations: { required: true }
+  - type: input
+    id: tool
+    attributes: { label: "Which tool?", placeholder: "Compress PDF" }
+  - type: textarea
+    id: what
+    attributes: { label: "What happened?", description: "What did you do, what did you expect, and what did you see? Copy the message if there was one." }
+    validations: { required: true }
+  - type: input
+    id: file
+    attributes: { label: "What kind of file?", placeholder: "PDF, 12 pages, 8 MB, scanned" }
+  - type: input
+    id: language
+    attributes: { label: App language, placeholder: "Arabic" }

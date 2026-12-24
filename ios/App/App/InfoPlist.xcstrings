@@ -1,0 +1,364 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF usa la cámara para escanear documentos en papel y hacer fotos que conviertes en PDF."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF usa la cámara para escanear documentos en papel y tomar fotos que conviertes en PDF."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF usa la cámara para escanear documentos en papel y tomar fotos que conviertes en PDF."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF utilise l'appareil photo pour scanner des documents papier et prendre des photos à transformer en PDF."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF nutzt die Kamera, um Papierdokumente zu scannen und Fotos für deine PDFs aufzunehmen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF usa la fotocamera per scansionare documenti e scattare foto da trasformare in PDF."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O HuntPDF usa a câmera para escanear documentos em papel e tirar fotos que você transforma em PDF."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O HuntPDF usa a câmara para digitalizar documentos em papel e tirar fotos que transforma em PDF."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF gebruikt de camera om papieren documenten te scannen en foto's te maken voor je PDF's."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF använder kameran för att skanna pappersdokument och ta foton som blir PDF-filer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF używa aparatu do skanowania dokumentów i robienia zdjęć, które zamieniasz w PDF."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF používá fotoaparát ke skenování papírových dokumentů a focení snímků pro PDF."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF использует камеру, чтобы сканировать бумажные документы и делать фото для PDF."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF, kâğıt belgeleri taramak ve PDF yapacağın fotoğrafları çekmek için kamerayı kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم HuntPDF الكاميرا لمسح المستندات الورقية والتقاط صور تحوّلها إلى PDF."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF از دوربین برای اسکن اسناد کاغذی و گرفتن عکس برای PDF استفاده می‌کند."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF کاغذی دستاویزات اسکین کرنے اور PDF کے لیے تصاویر لینے کو کیمرا استعمال کرتا ہے۔"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF काग़ज़ी दस्तावेज़ स्कैन करने और PDF के लिए फ़ोटो लेने के लिए कैमरा इस्तेमाल करता है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কাগজের নথি স্ক্যান করতে এবং PDF-এর জন্য ছবি তুলতে HuntPDF ক্যামেরা ব্যবহার করে।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紙の書類のスキャンと、PDFにする写真の撮影にカメラを使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF는 종이 문서를 스캔하고 PDF로 만들 사진을 찍는 데 카메라를 사용합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF 使用相机扫描纸质文件，并拍摄要制成 PDF 的照片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF 使用相機掃描紙本文件，並拍攝要製成 PDF 的照片。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF ใช้กล้องเพื่อสแกนเอกสารกระดาษและถ่ายรูปที่จะทำเป็น PDF"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF dùng camera để quét giấy tờ và chụp ảnh bạn muốn chuyển thành PDF."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF memakai kamera untuk memindai dokumen kertas dan mengambil foto yang dijadikan PDF."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF menggunakan kamera untuk mengimbas dokumen kertas dan mengambil foto yang dijadikan PDF."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagamit ng HuntPDF ang camera para mag-scan ng mga papel at kumuha ng litratong gagawing PDF."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF uses the camera to scan paper documents and take photos you turn into PDFs."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF abre las fotos que eliges para ponerlas en un PDF."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF abre las fotos que eliges para ponerlas en un PDF."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF abre las fotos que eliges para ponerlas en un PDF."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF ouvre les photos que vous choisissez pour les placer dans un PDF."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF öffnet die Fotos, die du auswählst, um sie in ein PDF zu legen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF apre le foto che scegli per metterle in un PDF."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O HuntPDF abre as fotos que você escolhe para colocá-las em um PDF."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O HuntPDF abre as fotos que escolher para as colocar num PDF."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF opent de foto's die je kiest om ze in een PDF te zetten."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF öppnar fotona du väljer för att lägga dem i en PDF."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF otwiera wybrane przez Ciebie zdjęcia, aby umieścić je w PDF."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF otevírá fotky, které vyberete, aby je vložil do PDF."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF открывает выбранные вами фото, чтобы поместить их в PDF."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF, seçtiğin fotoğrafları PDF'ye koymak için açar."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح HuntPDF الصور التي تختارها ليضعها في ملف PDF."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF عکس‌هایی را که انتخاب می‌کنید باز می‌کند تا در PDF بگذارد."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF آپ کی منتخب تصاویر کھولتا ہے تاکہ انہیں PDF میں ڈال سکے۔"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF आपकी चुनी हुई फ़ोटो खोलता है ताकि उन्हें PDF में रख सके।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার বাছাই করা ছবি PDF-এ রাখতে HuntPDF সেগুলো খোলে।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選んだ写真をPDFに入れるために開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF는 선택한 사진을 PDF에 넣기 위해 엽니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF 会打开您选择的照片，以便放入 PDF。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF 會開啟您選擇的照片，以便放入 PDF。"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF เปิดรูปที่คุณเลือกเพื่อใส่ใน PDF"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF mở những ảnh bạn chọn để đưa vào PDF."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF membuka foto yang Anda pilih untuk dimasukkan ke PDF."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF membuka foto yang anda pilih untuk dimasukkan ke dalam PDF."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binubuksan ng HuntPDF ang mga litratong pinili mo para ilagay sa PDF."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HuntPDF opens the photos you choose so it can put them in a PDF."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

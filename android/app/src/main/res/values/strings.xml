@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HuntPDF</string>
+    <string name="title_activity_main">HuntPDF</string>
+    <string name="package_name">com.huntpdf.app</string>
+    <string name="custom_url_scheme">com.huntpdf.app</string>
+</resources>

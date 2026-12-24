@@ -1,0 +1,8 @@
+name: Suggest something
+description: A tool or change you would like
+title: "Idea: "
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: "What would you like, and what would you use it for?" }
+    validations: { required: true }
