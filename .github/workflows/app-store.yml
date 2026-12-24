@@ -1,5 +1,5 @@
 # Signs the iPhone and iPad app with the owner's Apple account and sends it to App Store Connect (TestFlight).
-# Started by hand. Needs four secrets in Settings > Secrets and variables > Actions:
+# Started by hand; also checked when this file changes. Needs four secrets in Settings > Secrets and variables > Actions:
 #   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the text of the .p8 file; the key needs the Admin role)
 # Without them it only checks that the app can be packed.
 name: App Store
