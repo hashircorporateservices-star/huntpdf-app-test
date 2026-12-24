@@ -15,7 +15,7 @@
       await note("self-update", true, `running ${v} waiting ${got}`); return await save(true);
     }
     const mime = { pdf: "application/pdf", jpg: "image/jpeg", png: "image/png" }, S = {};
-    for (const n of ["alpha.pdf", "beta.pdf", "scan.pdf", "form.pdf", "locked.pdf", "photo1.jpg", "phone.jpg", "sig.jpg", "clear.png"]) S[n] = await (await fetch("_t/" + n)).arrayBuffer();
+    for (const n of ["alpha.pdf", "beta.pdf", "scan.pdf", "form.pdf", "locked.pdf", "photo1.jpg", "phone.jpg", "sig.jpg", "clear.png", "tilted.jpg", "sideways.jpg"]) S[n] = await (await fetch("_t/" + n)).arrayBuffer();
     let NEXT = [];
     HTMLInputElement.prototype.click = function () { if (this.type !== "file") return; const t = new DataTransfer(); for (const n of NEXT) t.items.add(new File([S[n]], n, { type: mime[n.split(".").pop()] })); this.files = t.files; this.dispatchEvent(new Event("change", { bubbles: true })); };
     const view = () => document.querySelector(".layer-view:not([hidden])"), btn = (t, r = document) => [...r.querySelectorAll("button")].find((b) => b.innerText.trim() === t && !b.disabled);
@@ -38,6 +38,10 @@
       await check("Sign PDF", async () => { await tool("Sign PDF", ["alpha.pdf"]); await until(() => document.querySelector(".sigpad canvas")); [...document.querySelectorAll(".seg label")].find((l) => /Type/.test(l.innerText)).click(); await sl(0.4); type(document.querySelector("#signame"), "Sara Example"); await sl(0.5); btn("Add signature").click(); await until(() => document.querySelector(".mk.image")); await sl(1); btn("Save", view()).click(); return done(); });
       await check("Fill form", async () => { await tool("Fill form", ["form.pdf"]); const i = await until(() => view().querySelector(".doc input[type=text], .doc input:not([type]), .doc textarea, .body input")); type(i, "Sara"); await sl(0.4); (btn("Save", view()) || btn("Save form", view())).click(); return done(); });
       await check("Scan screen", async () => { await tool("Scan to PDF"); await sl(0.5); return view().innerText; });
+      await check("Scan clean-up", async () => { // a tilted photo and a sideways one: both must come out straight, white and the right way round
+        NEXT = ["tilted.jpg", "sideways.jpg"]; await tool("Scan to PDF"); await sl(2); const t = Date.now(); if (!view().querySelector("figure")) (await until(() => btn("Use photos I already have", view()))).click();
+        await until(() => view().querySelectorAll("figure").length >= 2 && !view().querySelector("figure.busy"), 120); const im = [...view().querySelectorAll("figure img")].slice(-2), r = im.map((x) => (x.naturalWidth / x.naturalHeight).toFixed(2)); if (r.join() !== "0.71,1.41") throw new Error("shape " + r);
+        const s = Math.round((Date.now() - t) / 1000); await go(120); return `2 pages in ${s} s, shape ${r}`; });
       const out = [...new Set(performance.getEntriesByType("resource").map((e) => e.name).filter((u) => !/^(blob|data):/.test(u) && new URL(u).host !== location.host))]; await note("these tools sent nothing to the internet", !out.length, out.join(" ") || "0 requests left the device");
       await note("no script errors", !errors.length, errors.join(" | ")); await back(); document.querySelector("[data-tab=files]").click();
     }

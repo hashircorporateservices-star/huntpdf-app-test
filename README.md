@@ -21,7 +21,7 @@ Open [Issues](../../issues/new/choose) and pick **Report a problem**. No GitHub 
 ## What to test
 
 - Open, read, merge, split, compress and sign a PDF
-- Scan paper with the camera
+- Scan paper with the camera: pages are straightened, turned the right way up and cleaned by themselves
 - Lock a PDF with a password and open it again
 - Use the app with the internet off
 - Close the app in the middle of a job and open it again

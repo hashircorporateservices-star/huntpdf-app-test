@@ -1,7 +1,7 @@
 #!/bin/bash
 # bash tests/ios_test.sh iPhone|iPad <App.app built for the simulator>   (on a Mac)
 K=$1; T=$PWD/build-test-$K/App.app; rm -rf "$(dirname "$T")"; mkdir -p "$(dirname "$T")" shots; cp -R "$2" "$T"; bad=0
-P=$T/public; mkdir -p $P/_t; cp samples/* $P/_t/; cp tests/self_test.js $P/_t/; python3 - "$P/index.html" <<'P'
+P=$T/public; mkdir -p $P/_t; cp samples/* tests/scans/{tilted,sideways}.jpg $P/_t/; cp tests/self_test.js $P/_t/; python3 - "$P/index.html" <<'P'
 import sys; p=sys.argv[1]; s=open(p).read(); open(p,"w").write(s.replace("</body>",'<script src="_t/self_test.js"></script></body>'))
 P
 ID=$(xcrun simctl list devices available | grep "$K" | head -1 | grep -oE '[0-9A-F-]{36}'); xcrun simctl list devices available | grep "$K" | head -1

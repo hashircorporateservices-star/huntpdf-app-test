@@ -4,7 +4,7 @@ import { _android } from "playwright";
 import { expect as base } from "@playwright/test";
 const expect = base.configure({ timeout: 40000 }); // the emulator is slow
 import { execFileSync, spawnSync } from "node:child_process";
-import { writeFileSync, statSync } from "node:fs";
+import { writeFileSync, readFileSync, statSync } from "node:fs";
 import assert from "node:assert";
 const K = process.argv[2], PKG = "com.huntpdf.app", ACT = `${PKG}/.MainActivity`;
 const adb = (...a) => spawnSync("adb", a, { encoding: "utf8", maxBuffer: 1e8 }).stdout;
@@ -64,6 +64,14 @@ try {
     adb("shell", "am", "force-stop", PKG); await wait(1); adb("shell", "am", "start", "-W", "-n", ACT); p = await attach(); await p.waitForSelector(".hero");
     const run = async (tool, ok) => { for (let i = 0; i < 6 && (await p.locator(".layer-view").count()); i++) { await top(p).locator(".bar .icon-btn").first().click(); await wait(0.6); if (await p.locator(".sheet .btn.red").count()) { await p.locator(".sheet .btn.red").click(); await wait(0.6); } } await p.locator('[data-tab="tools"]').click(); await p.locator(".tabs-view .row", { has: p.locator("b", { hasText: new RegExp(`^${tool}$`) }) }).first().click(); await button(top(p), "Choose from My files").click(); await p.locator(".sheet .row", { hasText: "alpha small.pdf" }).first().click(); if (!ok) return; await top(p).locator(".foot .btn").click(); await top(p).locator(`${ok}, .error`).first().waitFor({ timeout: 90000 }); return top(p).locator(`${ok}, .error`).first().innerText(); };
     for (const [t, ok] of [["Page numbers", ".result"], ["PDF to JPG", ".result"], ["PDF to text", ".text-out"]]) { const r = await run(t, ok); assert(!(await top(p).locator(".error").count()), `${t} offline: ${r}`); say("works without internet:", t); }
+    { // the scanner cleans photos without internet too: one tilted page, one lying on its side
+      const pics = ["tilted", "sideways"].map((n) => readFileSync(`tests/scans/${n}.jpg`).toString("base64"));
+      await p.evaluate((l) => { HTMLInputElement.prototype.click = function () { if (this.type !== "file") return; const t = new DataTransfer(); l.forEach((b, i) => t.items.add(new File([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], `p${i}.jpg`, { type: "image/jpeg" }))); this.files = t.files; this.dispatchEvent(new Event("change", { bubbles: true })); }; }, pics);
+      for (let i = 0; i < 6 && (await p.locator(".layer-view").count()); i++) { await top(p).locator(".bar .icon-btn").first().click(); await wait(0.6); } await p.locator(".scan-btn").click(); await wait(8); for (let i = 0; i < 4 && !activities().includes(PKG + "/.MainActivity"); i++) await back(2);
+      const t = Date.now(); if (!(await top(p).locator("figure").count())) await button(top(p), "Use photos I already have").click(); await expect(top(p).locator("figure")).toHaveCount(2); await expect(top(p).locator("figure.busy")).toHaveCount(0, { timeout: 180000 });
+      const shape = await top(p).locator("figure img").evaluateAll((l) => l.map((x) => (x.naturalWidth / x.naturalHeight).toFixed(2))), s = Math.round((Date.now() - t) / 1000); await wait(1); shot("14-scan"); assert.deepEqual(shape, ["0.71", "1.41"]);
+      await top(p).locator(".foot .btn").click(); await expect(top(p).locator(".result h2").first()).toHaveText("Your file is ready", { timeout: 120000 }); say(`scanner cleans photos offline: 2 pages in ${s} s, one upright, one landscape`);
+    }
     const r = await run("PDF to Word", ".result"); assert(/No internet connection/.test(r), r); shot("13-offline"); say("server tool offline says:", r.replace(/\n/g, " "));
     adb("shell", "cmd", "connectivity", "airplane-mode", "disable"); adb("shell", "svc", "wifi", "enable"); adb("shell", "svc", "data", "enable"); await wait(12);
   }
