@@ -42,7 +42,7 @@ jobs:
             adb install -r out/app-debug.apk
             timeout 1200 node tests/android_test.mjs $d || echo "$d" >> failed
             adb logcat -d | grep -E "FATAL EXCEPTION| E AndroidRuntime| E Capacitor" | tail -20 || true; adb logcat -d | grep -B3 -A25 "FATAL EXCEPTION" | head -60 || true
-            adb emu kill; sleep 8; rm -rf "$ANDROID_AVD_HOME/$d.avd"
+            adb emu kill; sleep 8; rm -rf "$ANDROID_AVD_HOME/$d.avd" || true
           done
           [ ! -f failed ]
       - if: always()
