@@ -1,0 +1,1 @@
+import{ct as e}from"./index-DtCh_ET2.js";var t=class extends e{async scanDocument(e){throw this.unimplemented(`Document scanning is not supported on the web.`)}async getPluginVersion(){return{version:`web`}}};export{t as DocumentScannerWeb};
