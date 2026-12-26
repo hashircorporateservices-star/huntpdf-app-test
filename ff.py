@@ -3,7 +3,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 os.makedirs('shots',exist_ok=True)
 open('Report.pdf','w').write('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 300]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF')
-o=webdriver.FirefoxOptions();o.add_argument('-headless');U='11111111-2222-4333-8444-555555555555';o.set_preference('extensions.webextensions.uuids','{"extension@huntpdf.com":"%s"}'%U)
+o=webdriver.FirefoxOptions();o.add_argument('-headless');o.add_argument('-remote-allow-system-access');U='11111111-2222-4333-8444-555555555555';o.set_preference('extensions.webextensions.uuids','{"extension@huntpdf.com":"%s"}'%U)
 d=webdriver.Firefox(options=o);bad=0
 def ok(n,c,x=''):
     global bad;print('PASS' if c else 'FAIL','firefox',n,x);bad+=not c
@@ -13,7 +13,13 @@ def urls():
     for h in d.window_handles:d.switch_to.window(h);r.append(d.current_url)
     return r
 ok('welcome page opened',any('browser-extension' in u for u in urls()))
-d.switch_to.new_window('tab');d.get(f'moz-extension://{U}/popup.html');time.sleep(2);b=d.window_handles;cur=d.current_window_handle
+d.switch_to.new_window('tab')
+with d.context(d.CONTEXT_CHROME):
+    d.execute_script("const u=arguments[0],w=Services.wm.getMostRecentWindow('navigator:browser');w.gBrowser.selectedTab=w.gBrowser.addTab(u,{triggeringPrincipal:Services.scriptSecurityManager.getSystemPrincipal()})",f'moz-extension://{U}/popup.html')
+time.sleep(3)
+for h in d.window_handles:
+    d.switch_to.window(h)
+    if d.current_url.endswith('popup.html'):break
 d.find_element(By.CSS_SELECTOR,'.pick').click();time.sleep(2);us=urls();ok('choose opens the page in a tab',any(u.endswith('popup.html#file') for u in us),str(us))
 for h in d.window_handles:
     d.switch_to.window(h)
@@ -21,5 +27,5 @@ for h in d.window_handles:
 time.sleep(1);d.execute_script("document.querySelector('input[type=file]').hidden=false");d.find_element(By.CSS_SELECTOR,'input[type=file]').send_keys(os.path.abspath('Report.pdf'));time.sleep(1);t=d.find_elements(By.CSS_SELECTOR,'.now .tile');ok('tools for the file',len(t)==12,len(t));d.save_screenshot('shots/firefox-window.png')
 n=set(d.window_handles);t[0].click();time.sleep(14);new=[h for h in d.window_handles if h not in n];ok('tool opened',len(new)>0)
 if new:
-    d.switch_to.window(new[-1]);ok('file is in the live tool','Report' in d.find_element(By.TAG_NAME,'body').text,d.current_url);d.save_screenshot('shots/firefox-tool.png')
+    d.switch_to.window(new[-1]);ok('file is in the live tool','Report' in d.find_element(By.TAG_NAME,'body').text,d.current_url+' | '+d.find_element(By.TAG_NAME,'body').text[:200].replace('\n',' '));d.save_screenshot('shots/firefox-tool.png')
 d.quit();sys.exit(1 if bad else 0)

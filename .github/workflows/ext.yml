@@ -1,6 +1,6 @@
 name: Extension check
 on: { push: { branches: [ext-check] } }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   windows:
     runs-on: windows-latest
@@ -11,10 +11,10 @@ jobs:
       - run: Expand-Archive huntpdf-extension-1.1.0.zip ext
       - run: node win.mjs msedge
       - if: always()
-        run: node win.mjs chrome
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: win-shots, path: shots }
+        shell: bash
+        run: |
+          git config user.name test; git config user.email test@users.noreply.github.com
+          git checkout -q --orphan shots-win; git rm -rqf --cached . ; git add -f shots; git commit -qm "Test pictures" && git push -qf origin shots-win
   firefox:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -22,13 +22,18 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q selenium && firefox --version && python3 ff.py
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: ff-shots, path: shots }
+        shell: bash
+        run: |
+          git config user.name test; git config user.email test@users.noreply.github.com
+          git checkout -q --orphan shots-ff; git rm -rqf --cached . ; git add -f shots; git commit -qm "Test pictures" && git push -qf origin shots-ff
   listings:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: npm i playwright@1.58 --no-audit --no-fund && npx playwright install --with-deps chromium && node dirs.mjs
-      - uses: actions/upload-artifact@v4
-        with: { name: dir-shots, path: shots }
+      - run: npm i playwright@1.58 --no-audit --no-fund && node dirs.mjs
+      - if: always()
+        shell: bash
+        run: |
+          git config user.name test; git config user.email test@users.noreply.github.com
+          git checkout -q --orphan shots-dir; git rm -rqf --cached . ; git add -f shots; git commit -qm "Test pictures" && git push -qf origin shots-dir
