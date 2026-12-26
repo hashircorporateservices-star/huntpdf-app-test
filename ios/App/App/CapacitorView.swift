@@ -169,6 +169,13 @@ final class Mouth: NSObject, AVSpeechSynthesizerDelegate {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
+    /// Other apps get their full sound back once nothing more is read. A long answer comes in pieces, so wait a moment for the next one.
+    private func release() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            if self.now == nil { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        }
+    }
+
     private func finish(_ ok: Bool) {
         let d = done
         done = nil
@@ -176,11 +183,11 @@ final class Mouth: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {
-        DispatchQueue.main.async { if u === self.now { self.now = nil; self.finish(true) } }
+        DispatchQueue.main.async { if u === self.now { self.now = nil; self.finish(true); self.release() } }
     }
 
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) {
-        DispatchQueue.main.async { if u === self.now { self.now = nil; self.finish(true) } }
+        DispatchQueue.main.async { if u === self.now { self.now = nil; self.finish(true); self.release() } }
     }
 }
 
