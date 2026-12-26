@@ -92,6 +92,7 @@ final class HuntDevicePlugin: CAPPlugin, CAPBridgedPlugin {
                 DispatchQueue.main.async {
                     guard ok else { call.reject("blocked"); return }
                     self.ears?.finish("stopped")
+                    self.mouth.keep()
                     let ears = Ears()
                     self.ears = ears
                     ears.start(lang, partly: { self.notifyListeners("heard", data: ["text": $0]) }, done: { said, why in
@@ -138,6 +139,7 @@ final class Mouth: NSObject, AVSpeechSynthesizerDelegate {
     private let synth = AVSpeechSynthesizer()
     private var done: ((Bool) -> Void)?
     private var now: AVSpeechUtterance?
+    private var later: DispatchWorkItem?
 
     override init() {
         super.init()
@@ -151,6 +153,7 @@ final class Mouth: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     func say(_ text: String, _ lang: String, _ end: @escaping (Bool) -> Void) {
+        keep()
         finish(true)
         guard let v = Mouth.voice(lang) else { end(false); return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
@@ -171,9 +174,15 @@ final class Mouth: NSObject, AVSpeechSynthesizerDelegate {
 
     /// Other apps get their full sound back once nothing more is read. A long answer comes in pieces, so wait a moment for the next one.
     private func release() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            if self.now == nil { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
-        }
+        let w = DispatchWorkItem { if self.now == nil { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) } }
+        later = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: w)
+    }
+
+    /// The microphone is about to use the sound: a late release must not switch it off.
+    func keep() {
+        later?.cancel()
+        later = nil
     }
 
     private func finish(_ ok: Bool) {
