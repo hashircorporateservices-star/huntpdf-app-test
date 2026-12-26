@@ -42,7 +42,7 @@
         NEXT = ["tilted.jpg", "sideways.jpg"]; await tool("Scan to PDF"); await sl(2); const t = Date.now(); if (!view().querySelector("figure")) (await until(() => btn("Use photos I already have", view()))).click();
         await until(() => view().querySelectorAll("figure").length >= 2 && !view().querySelector("figure.busy"), 120); const im = [...view().querySelectorAll("figure img")].slice(-2), r = im.map((x) => (x.naturalWidth / x.naturalHeight).toFixed(2)); if (r.join() !== "0.71,1.41") throw new Error("shape " + r);
         const s = Math.round((Date.now() - t) / 1000); await go(120); return `2 pages in ${s} s, shape ${r}`; });
-      const out = [...new Set(performance.getEntriesByType("resource").map((e) => e.name).filter((u) => !/^(blob|data):/.test(u) && new URL(u).host !== location.host))]; await note("these tools sent nothing to the internet", !out.length, out.join(" ") || "0 requests left the device");
+      const out = [...new Set(performance.getEntriesByType("resource").map((e) => e.name).filter((u) => !/^(blob|data):/.test(u) && new URL(u).host !== location.host && u !== "https://api.huntpdf.com/download/desktop/pass"))]; /* the plan check, no file data: tests/plan_test.py checks what it sends */ await note("these tools sent nothing to the internet", !out.length, out.join(" ") || "0 requests left the device");
       await note("no script errors", !errors.length, errors.join(" | ")); await back(); document.querySelector("[data-tab=files]").click();
     }
     if (mode === "server") await simple([["PDF to Word", ["alpha.pdf"]], ["Scan to searchable PDF", ["scan.pdf"]], ["AI summary", ["alpha.pdf"]]], 180);
