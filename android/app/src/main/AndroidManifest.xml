@@ -67,7 +67,11 @@
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
-        <!-- and the phone's speech window, for voice orders -->
+        <!-- the phone's reading voice, for AI answers read aloud -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- and the phone's speech window, for spoken questions about a PDF -->
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>

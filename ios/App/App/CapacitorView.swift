@@ -30,8 +30,12 @@ final class HuntDevicePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "canHear", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "hear", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopHearing", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "canSpeak", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "speak", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "stopSpeaking", returnType: CAPPluginReturnPromise),
     ]
     private var ears: Ears?
+    private let mouth = Mouth()
     private var hide = false
     private var cover: UIView?
 
@@ -104,6 +108,79 @@ final class HuntDevicePlugin: CAPPlugin, CAPBridgedPlugin {
             self.ears?.finish("stopped")
             call.resolve()
         }
+    }
+
+    /* Reading aloud: the voice that is already on the iPhone */
+
+    @objc func canSpeak(_ call: CAPPluginCall) {
+        call.resolve(["ok": Mouth.voice(call.getString("lang") ?? "en-US") != nil])
+    }
+
+    @objc func speak(_ call: CAPPluginCall) {
+        let text = call.getString("text") ?? "", lang = call.getString("lang") ?? "en-US"
+        DispatchQueue.main.async {
+            self.mouth.say(text, lang) { ok in
+                if ok { call.resolve() } else { call.reject("off") }
+            }
+        }
+    }
+
+    @objc func stopSpeaking(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.mouth.stop()
+            call.resolve()
+        }
+    }
+}
+
+/// Reads one piece of text at a time. Runs on the main thread. Heard also when the phone is set to silent, because the person pressed the button.
+final class Mouth: NSObject, AVSpeechSynthesizerDelegate {
+    private let synth = AVSpeechSynthesizer()
+    private var done: ((Bool) -> Void)?
+    private var now: AVSpeechUtterance?
+
+    override init() {
+        super.init()
+        synth.delegate = self
+    }
+
+    static func voice(_ lang: String) -> AVSpeechSynthesisVoice? {
+        if let v = AVSpeechSynthesisVoice(language: lang) { return v }
+        let short = lang.split(separator: "-")[0]
+        return AVSpeechSynthesisVoice.speechVoices().first { $0.language.split(separator: "-")[0] == short }
+    }
+
+    func say(_ text: String, _ lang: String, _ end: @escaping (Bool) -> Void) {
+        finish(true)
+        guard let v = Mouth.voice(lang) else { end(false); return }
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        let u = AVSpeechUtterance(string: text)
+        u.voice = v
+        now = u
+        done = end
+        synth.speak(u)
+    }
+
+    func stop() {
+        now = nil
+        synth.stopSpeaking(at: .immediate)
+        finish(true)
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    private func finish(_ ok: Bool) {
+        let d = done
+        done = nil
+        d?(ok)
+    }
+
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {
+        DispatchQueue.main.async { if u === self.now { self.now = nil; self.finish(true) } }
+    }
+
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) {
+        DispatchQueue.main.async { if u === self.now { self.now = nil; self.finish(true) } }
     }
 }
 

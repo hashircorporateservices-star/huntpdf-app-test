@@ -43,6 +43,10 @@
         await until(() => view().querySelectorAll("figure").length >= 2 && !view().querySelector("figure.busy"), 120); const im = [...view().querySelectorAll("figure img")].slice(-2), r = im.map((x) => (x.naturalWidth / x.naturalHeight).toFixed(2)); if (r.join() !== "0.71,1.41") throw new Error("shape " + r);
         const s = Math.round((Date.now() - t) / 1000); await go(120); return `2 pages in ${s} s, shape ${r}`; });
       const out = [...new Set(performance.getEntriesByType("resource").map((e) => e.name).filter((u) => !/^(blob|data):/.test(u) && new URL(u).host !== location.host && u !== "https://api.huntpdf.com/download/desktop/pass"))]; /* the plan check, no file data: tests/plan_test.py checks what it sends */ await note("these tools sent nothing to the internet", !out.length, out.join(" ") || "0 requests left the device");
+      await check("Reading voice", async () => { // the phone's own voice says a word: it must start, end and stop
+        const D = window.Capacitor.Plugins.HuntDevice, slow = (p, s) => Promise.race([p, sl(s).then(() => { throw new Error("no answer in " + s + " s"); })]), has = await slow(D.canSpeak({ lang: "en-US" }), 20); if (!has.ok) return "this test phone has no English voice";
+        const t = Date.now(); await slow(D.speak({ text: "Hello", lang: "en-US" }), 30); const one = Date.now() - t, long = D.speak({ text: "This is a long sentence that must stop at once when somebody presses stop. ".repeat(8), lang: "en-US" }); await sl(1); await D.stopSpeaking(); await slow(long, 5); return `spoke in ${one} ms, stopped when asked`; });
+      await check("Microphone only in the PDF chat", async () => { if (document.querySelector(".search button")) throw new Error("there is one in the search box"); return "none in the search box"; });
       await note("no script errors", !errors.length, errors.join(" | ")); await back(); document.querySelector("[data-tab=files]").click();
     }
     if (mode === "server") await simple([["PDF to Word", ["alpha.pdf"]], ["Scan to searchable PDF", ["scan.pdf"]], ["AI summary", ["alpha.pdf"]]], 180);

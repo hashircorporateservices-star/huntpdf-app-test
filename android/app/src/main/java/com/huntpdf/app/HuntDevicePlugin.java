@@ -17,6 +17,8 @@ import android.print.PrintDocumentInfo;
 import android.print.PrintManager;
 import android.provider.OpenableColumns;
 import android.speech.RecognizerIntent;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.view.WindowManager;
 import android.webkit.MimeTypeMap;
 import androidx.activity.result.ActivityResult;
@@ -36,8 +38,12 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 
 /** Save to the phone, print, and "Open with HuntPDF" / "Share to HuntPDF". */
 @CapacitorPlugin(name = "HuntDevice")
@@ -59,6 +65,8 @@ public class HuntDevicePlugin extends Plugin {
     @Override
     protected void handleOnDestroy() {
         io.shutdown();
+        if (tts != null) tts.shutdown();
+        tts = null;
     }
 
     private boolean collect(Intent intent) {
@@ -331,6 +339,95 @@ public class HuntDevicePlugin extends Plugin {
     @PluginMethod
     public void stopHearing(PluginCall call) {
         call.resolve(); // the phone's window has its own way out
+    }
+
+    /* Reading aloud: the voice that is already on the phone. Everything about `tts` runs on the main thread, except the end signals. */
+
+    private TextToSpeech tts;
+    private int voiceState; // 0 = starting, 1 = ready, -1 = this phone has none
+    private final List<Consumer<TextToSpeech>> wantVoice = new ArrayList<>();
+    private final Map<String, PluginCall> reading = new ConcurrentHashMap<>();
+    private int pieces;
+
+    private void voice(Consumer<TextToSpeech> then) {
+        getActivity().runOnUiThread(() -> {
+            if (voiceState != 0) {
+                then.accept(voiceState == 1 ? tts : null);
+                return;
+            }
+            wantVoice.add(then);
+            if (tts == null) tts = new TextToSpeech(getContext(), (s) -> getBridge().getWebView().post(() -> voiceStarted(s)));
+        });
+    }
+
+    private void voiceStarted(int status) {
+        if (tts == null) return;
+        voiceState = status == TextToSpeech.SUCCESS ? 1 : -1;
+        tts.setOnUtteranceProgressListener(
+            new UtteranceProgressListener() {
+                @Override
+                public void onStart(String id) {}
+
+                @Override
+                public void onDone(String id) {
+                    end(id, true);
+                }
+
+                @Override
+                public void onStop(String id, boolean interrupted) {
+                    end(id, true);
+                }
+
+                @Override
+                public void onError(String id) {
+                    end(id, false);
+                }
+            }
+        );
+        List<Consumer<TextToSpeech>> all = new ArrayList<>(wantVoice);
+        wantVoice.clear();
+        for (Consumer<TextToSpeech> c : all) c.accept(voiceState == 1 ? tts : null);
+    }
+
+    private void end(String id, boolean fine) {
+        PluginCall c = reading.remove(id);
+        if (c == null) return;
+        if (fine) c.resolve();
+        else c.reject("off");
+    }
+
+    @PluginMethod
+    public void canSpeak(PluginCall call) {
+        Locale l = Locale.forLanguageTag(call.getString("lang", "en-US"));
+        voice((t) -> {
+            JSObject r = new JSObject();
+            r.put("ok", t != null && t.isLanguageAvailable(l) >= TextToSpeech.LANG_AVAILABLE);
+            call.resolve(r);
+        });
+    }
+
+    @PluginMethod
+    public void speak(PluginCall call) {
+        String text = call.getString("text", "");
+        Locale l = Locale.forLanguageTag(call.getString("lang", "en-US"));
+        voice((t) -> {
+            if (t == null || t.setLanguage(l) < TextToSpeech.LANG_AVAILABLE) {
+                call.reject("off");
+                return;
+            }
+            String id = "p" + pieces++;
+            reading.put(id, call);
+            if (t.speak(text, TextToSpeech.QUEUE_ADD, null, id) != TextToSpeech.SUCCESS) end(id, false);
+        });
+    }
+
+    @PluginMethod
+    public void stopSpeaking(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (tts != null && voiceState == 1) tts.stop();
+            for (String id : new ArrayList<>(reading.keySet())) end(id, true);
+            call.resolve();
+        });
     }
 
     private static void pump(InputStream in, OutputStream out) throws IOException {

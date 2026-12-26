@@ -365,175 +365,175 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF solo escucha cuando pulsas el micrófono, para abrir la herramienta que pides."
+            "value": "HuntPDF solo escucha cuando pulsas el micrófono, para escribir tu pregunta sobre un PDF."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF solo escucha cuando tocas el micrófono, para abrir la herramienta que pides."
+            "value": "HuntPDF solo escucha cuando tocas el micrófono, para escribir tu pregunta sobre un PDF."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF solo escucha cuando tocas el micrófono, para abrir la herramienta que pides."
+            "value": "HuntPDF solo escucha cuando tocas el micrófono, para escribir tu pregunta sobre un PDF."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF n'écoute que lorsque vous touchez le micro, pour ouvrir l'outil demandé."
+            "value": "HuntPDF n'écoute que lorsque vous touchez le micro, pour écrire votre question sur un PDF."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF hört nur zu, wenn du auf das Mikrofon tippst, um das gewünschte Werkzeug zu öffnen."
+            "value": "HuntPDF hört nur zu, wenn du auf das Mikrofon tippst, um deine Frage zu einem PDF aufzuschreiben."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF ascolta solo quando tocchi il microfono, per aprire lo strumento che chiedi."
+            "value": "HuntPDF ascolta solo quando tocchi il microfono, per scrivere la tua domanda su un PDF."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O HuntPDF só ouve quando você toca no microfone, para abrir a ferramenta que você pedir."
+            "value": "O HuntPDF só ouve quando você toca no microfone, para escrever sua pergunta sobre um PDF."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O HuntPDF só ouve quando toca no microfone, para abrir a ferramenta que pedir."
+            "value": "O HuntPDF só ouve quando toca no microfone, para escrever a sua pergunta sobre um PDF."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF luistert alleen als je op de microfoon tikt, om de gevraagde tool te openen."
+            "value": "HuntPDF luistert alleen als je op de microfoon tikt, om je vraag over een PDF op te schrijven."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF lyssnar bara när du trycker på mikrofonen, för att öppna verktyget du ber om."
+            "value": "HuntPDF lyssnar bara när du trycker på mikrofonen, för att skriva ner din fråga om en PDF."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF słucha tylko po naciśnięciu mikrofonu, aby otworzyć wybrane narzędzie."
+            "value": "HuntPDF słucha tylko po naciśnięciu mikrofonu, aby zapisać Twoje pytanie o PDF."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF poslouchá jen po stisknutí mikrofonu, aby otevřel nástroj, který chcete."
+            "value": "HuntPDF poslouchá jen po stisknutí mikrofonu, aby zapsal vaši otázku k PDF."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF слушает, только когда вы нажимаете на микрофон, чтобы открыть нужный инструмент."
+            "value": "HuntPDF слушает, только когда вы нажимаете на микрофон, чтобы записать ваш вопрос о PDF."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF, istediğiniz aracı açmak için yalnızca mikrofona bastığınızda dinler."
+            "value": "HuntPDF, PDF hakkındaki sorunuzu yazmak için yalnızca mikrofona bastığınızda dinler."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يستمع HuntPDF فقط عندما تضغط على الميكروفون، ليفتح الأداة التي تطلبها."
+            "value": "يستمع HuntPDF فقط عندما تضغط على الميكروفون، ليكتب سؤالك عن ملف PDF."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF فقط وقتی میکروفون را می‌زنید گوش می‌دهد تا ابزار دلخواهتان را باز کند."
+            "value": "HuntPDF فقط وقتی میکروفون را می‌زنید گوش می‌دهد تا سؤال شما درباره PDF را بنویسد."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF صرف تب سنتا ہے جب آپ مائیکروفون دباتے ہیں، تاکہ آپ کا بتایا ہوا ٹول کھلے۔"
+            "value": "HuntPDF صرف تب سنتا ہے جب آپ مائیکروفون دباتے ہیں، تاکہ PDF کے بارے میں آپ کا سوال لکھے۔"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF तभी सुनता है जब आप माइक्रोफ़ोन दबाते हैं, ताकि आपका बताया टूल खुले।"
+            "value": "HuntPDF तभी सुनता है जब आप माइक्रोफ़ोन दबाते हैं, ताकि PDF के बारे में आपका सवाल लिख सके।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আপনি মাইক্রোফোনে চাপলেই শুধু HuntPDF শোনে, যাতে আপনার চাওয়া টুলটি খোলে।"
+            "value": "আপনি মাইক্রোফোনে চাপলেই শুধু HuntPDF শোনে, যাতে PDF নিয়ে আপনার প্রশ্ন লিখতে পারে।"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDFは、マイクを押したときだけ音声を聞き、ご希望のツールを開きます。"
+            "value": "HuntPDFは、マイクを押したときだけ音声を聞き、PDFについての質問を文字にします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF는 마이크를 누를 때만 듣고, 말한 도구를 엽니다."
+            "value": "HuntPDF는 마이크를 누를 때만 듣고, PDF에 대한 질문을 글로 적습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "只有在您按下麦克风时，HuntPDF 才会聆听，以打开您要的工具。"
+            "value": "只有在您按下麦克风时，HuntPDF 才会聆听，以写下您关于 PDF 的问题。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "只有在您按下麥克風時，HuntPDF 才會聆聽，以開啟您要的工具。"
+            "value": "只有在您按下麥克風時，HuntPDF 才會聆聽，以寫下您關於 PDF 的問題。"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF ฟังเฉพาะเมื่อคุณกดไมโครโฟน เพื่อเปิดเครื่องมือที่คุณขอ"
+            "value": "HuntPDF ฟังเฉพาะเมื่อคุณกดไมโครโฟน เพื่อพิมพ์คำถามของคุณเกี่ยวกับ PDF"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF chỉ nghe khi bạn nhấn micrô, để mở công cụ bạn yêu cầu."
+            "value": "HuntPDF chỉ nghe khi bạn nhấn micrô, để ghi lại câu hỏi của bạn về PDF."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF hanya mendengarkan saat Anda menekan mikrofon, untuk membuka alat yang Anda minta."
+            "value": "HuntPDF hanya mendengarkan saat Anda menekan mikrofon, untuk menuliskan pertanyaan Anda tentang PDF."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF hanya mendengar apabila anda menekan mikrofon, untuk membuka alat yang anda minta."
+            "value": "HuntPDF hanya mendengar apabila anda menekan mikrofon, untuk menulis soalan anda tentang PDF."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nakikinig lang ang HuntPDF kapag pinindot mo ang mikropono, para buksan ang tool na hiningi mo."
+            "value": "Nakikinig lang ang HuntPDF kapag pinindot mo ang mikropono, para isulat ang tanong mo tungkol sa PDF."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "HuntPDF listens only when you press the microphone, to open the tool you ask for."
+            "value": "HuntPDF listens only when you press the microphone, to write down your question about a PDF."
           }
         }
       }
@@ -544,175 +544,175 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple convierte tus palabras en texto para que HuntPDF abra la herramienta que pides."
+            "value": "Apple convierte tus palabras en texto para que puedas preguntar sobre tu PDF."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple convierte tus palabras en texto para que HuntPDF abra la herramienta que pides."
+            "value": "Apple convierte tus palabras en texto para que puedas preguntar sobre tu PDF."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple convierte tus palabras en texto para que HuntPDF abra la herramienta que pides."
+            "value": "Apple convierte tus palabras en texto para que puedas preguntar sobre tu PDF."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple transforme vos paroles en texte pour que HuntPDF ouvre l'outil demandé."
+            "value": "Apple transforme vos paroles en texte pour que vous puissiez interroger votre PDF."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple macht aus deinen Worten Text, damit HuntPDF das gewünschte Werkzeug öffnen kann."
+            "value": "Apple macht aus deinen Worten Text, damit du Fragen zu deinem PDF stellen kannst."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple trasforma le tue parole in testo così HuntPDF può aprire lo strumento che chiedi."
+            "value": "Apple trasforma le tue parole in testo così puoi fare domande sul tuo PDF."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Apple transforma suas palavras em texto para o HuntPDF abrir a ferramenta que você pedir."
+            "value": "A Apple transforma suas palavras em texto para você perguntar sobre seu PDF."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Apple transforma as suas palavras em texto para o HuntPDF abrir a ferramenta que pedir."
+            "value": "A Apple transforma as suas palavras em texto para poder perguntar sobre o seu PDF."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple zet je woorden om in tekst zodat HuntPDF de gevraagde tool kan openen."
+            "value": "Apple zet je woorden om in tekst zodat je vragen over je PDF kunt stellen."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple gör om dina ord till text så att HuntPDF kan öppna verktyget du ber om."
+            "value": "Apple gör om dina ord till text så att du kan ställa frågor om din PDF."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple zamienia Twoje słowa na tekst, aby HuntPDF mógł otworzyć wybrane narzędzie."
+            "value": "Apple zamienia Twoje słowa na tekst, aby można było pytać o PDF."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple převede vaše slova na text, aby HuntPDF otevřel nástroj, který chcete."
+            "value": "Apple převede vaše slova na text, abyste se mohli ptát na své PDF."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple превращает ваши слова в текст, чтобы HuntPDF открыл нужный инструмент."
+            "value": "Apple превращает ваши слова в текст, чтобы вы могли задать вопрос о PDF."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple, HuntPDF'in istediğiniz aracı açabilmesi için sözlerinizi metne çevirir."
+            "value": "Apple, PDF'iniz hakkında soru sorabilmeniz için sözlerinizi metne çevirir."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تحوّل Apple كلماتك إلى نص ليفتح HuntPDF الأداة التي تطلبها."
+            "value": "تحوّل Apple كلماتك إلى نص لتسأل عن ملف PDF."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple گفته شما را به متن تبدیل می‌کند تا HuntPDF ابزار دلخواهتان را باز کند."
+            "value": "Apple گفته شما را به متن تبدیل می‌کند تا بتوانید درباره PDF بپرسید."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple آپ کے الفاظ کو متن میں بدلتا ہے تاکہ HuntPDF آپ کا بتایا ہوا ٹول کھول سکے۔"
+            "value": "Apple آپ کے الفاظ کو متن میں بدلتا ہے تاکہ آپ اپنی PDF کے بارے میں پوچھ سکیں۔"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple आपके शब्दों को टेक्स्ट में बदलता है ताकि HuntPDF आपका बताया टूल खोल सके।"
+            "value": "Apple आपके शब्दों को टेक्स्ट में बदलता है ताकि आप अपनी PDF के बारे में पूछ सकें।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple আপনার কথা লেখায় বদলায়, যাতে HuntPDF আপনার চাওয়া টুলটি খোলে।"
+            "value": "Apple আপনার কথা লেখায় বদলায়, যাতে আপনি PDF নিয়ে প্রশ্ন করতে পারেন।"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appleが音声を文字に変換し、HuntPDFがご希望のツールを開きます。"
+            "value": "Appleが音声を文字に変換し、PDFについて質問できるようにします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple이 말을 글자로 바꾸면 HuntPDF가 말한 도구를 엽니다."
+            "value": "Apple이 말을 글자로 바꾸어 PDF에 대해 질문할 수 있게 합니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple 会把您的话转成文字，让 HuntPDF 打开您要的工具。"
+            "value": "Apple 会把您的话转成文字，让您可以就 PDF 提问。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple 會把您的話轉成文字，讓 HuntPDF 開啟您要的工具。"
+            "value": "Apple 會把您的話轉成文字，讓您可以就 PDF 提問。"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple แปลงคำพูดของคุณเป็นข้อความ เพื่อให้ HuntPDF เปิดเครื่องมือที่คุณขอ"
+            "value": "Apple แปลงคำพูดของคุณเป็นข้อความ เพื่อให้คุณถามเกี่ยวกับ PDF ได้"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple chuyển lời nói của bạn thành văn bản để HuntPDF mở công cụ bạn yêu cầu."
+            "value": "Apple chuyển lời nói của bạn thành văn bản để bạn hỏi về PDF."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple mengubah ucapan Anda menjadi teks agar HuntPDF bisa membuka alat yang Anda minta."
+            "value": "Apple mengubah ucapan Anda menjadi teks agar Anda bisa bertanya tentang PDF."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple menukar kata-kata anda kepada teks supaya HuntPDF dapat membuka alat yang anda minta."
+            "value": "Apple menukar kata-kata anda kepada teks supaya anda boleh bertanya tentang PDF."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ginagawang text ng Apple ang sinabi mo para mabuksan ng HuntPDF ang tool na hiningi mo."
+            "value": "Ginagawang text ng Apple ang sinabi mo para makapagtanong ka tungkol sa PDF mo."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple turns your words into text so HuntPDF can open the tool you ask for."
+            "value": "Apple turns your words into text so you can ask about your PDF."
           }
         }
       }
