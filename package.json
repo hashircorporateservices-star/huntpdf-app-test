@@ -1,12 +1,17 @@
 {
-  "name": "huntpdf-app-test",
-  "version": "1.7.0",
+  "name": "huntpdf-app",
+  "version": "1.8.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "sync": "cap sync"
+    "dev": "vite",
+    "assets": "node scripts/copy-assets.mjs",
+    "build": "npm run assets && tsc --noEmit && vite build",
+    "build:web": "npm run assets && tsc --noEmit && WEB=1 vite build && node scripts/web-head.mjs && vite build && node scripts/live.mjs dist dist-web/live",
+    "sync": "npm run build && cap sync"
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
     "@capacitor/android": "^9.2.1",
     "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.1",
@@ -15,10 +20,16 @@
     "@capacitor/preferences": "^9.0.3",
     "@capacitor/share": "^9.0.3",
     "@capacitor/splash-screen": "^9.0.3",
-    "@capgo/capacitor-document-scanner": "^9.0.1"
+    "@capgo/capacitor-document-scanner": "^9.0.1",
+    "html-entities": "^2.6.1",
+    "lucide-preact": "^1.95.0",
+    "pdfjs-dist": "^6.5.438",
+    "preact": "^11.3.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.1",
-    "typescript": "^5.9.3"
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5"
   }
 }

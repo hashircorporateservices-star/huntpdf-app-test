@@ -1,5 +1,9 @@
 # Change log
 
+## 26 December 2026: version 1.8.0
+- Pro key: type it on More, Your plan. For one person, or from a company for its users
+- The iPhone app shows the plan but has no box for a key, because Apple does not allow that
+
 ## 26 December 2026: version 1.7.0
 - Your plan: all tools are free without limits until 31 March 2027, then 20 free tasks a day. See More, Your plan
 - Opening and reading PDFs, printing and filling in forms are not counted
