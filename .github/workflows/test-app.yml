@@ -55,7 +55,8 @@ jobs:
           V=v$(node -p 'require("./package.json").version')-test.${{ github.run_number }}
           gh release create "$V" out/HuntPDF-test.apk --title "HuntPDF test app $V" --notes "Test app for Android phones and tablets. It is not the final store version. If you find a problem, please report it under Issues, and do not attach private documents."
   ios:
-    runs-on: macos-26
+    runs-on: ${{ matrix.os }}
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15-intel] } }
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -79,4 +80,4 @@ jobs:
           [ ! -f failed ]
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: ios-screens, path: shots }
+        with: { name: "ios-screens-${{ matrix.os }}", path: shots }
