@@ -1,0 +1,34 @@
+name: Extension check
+on: { push: { branches: [ext-check] } }
+permissions: { contents: read }
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i playwright@1.58 --no-audit --no-fund
+      - run: Expand-Archive huntpdf-extension-1.1.0.zip ext
+      - run: node win.mjs msedge
+      - if: always()
+        run: node win.mjs chrome
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: win-shots, path: shots }
+  firefox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q selenium && firefox --version && python3 ff.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ff-shots, path: shots }
+  listings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i playwright@1.58 --no-audit --no-fund && npx playwright install --with-deps chromium && node dirs.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: dir-shots, path: shots }
