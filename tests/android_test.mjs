@@ -30,6 +30,11 @@ try {
   adb("shell", "am", "start", "-W", "-n", ACT); p = await attach(); await p.waitForSelector(".hero"); await wait(3); shot("01-home");
   say(await p.evaluate(() => navigator.userAgent.match(/Chrome\/\S+/)[0] + " screen " + innerWidth + "x" + innerHeight));
   const y = await p.evaluate(() => document.querySelector(".brand").getBoundingClientRect().top + screen.height * 0); say("title starts at", y);
+  { // 1.9: the phone's own voice reads aloud, starts, ends and stops; the microphone is only in the PDF chat
+    const v = await p.evaluate(async () => { const D = window.Capacitor.Plugins.HuntDevice, sl = (s) => new Promise((r) => setTimeout(r, s * 1000)), slow = (x, s, n) => Promise.race([x, sl(s).then(() => { throw new Error(n + ": no answer in " + s + " s"); })]);
+      const has = await slow(D.canSpeak({ lang: "en-US" }), 40, "canSpeak"); if (!has.ok) return { has: false }; const t = Date.now(); await slow(D.speak({ text: "Hello from HuntPDF", lang: "en-US" }), 60, "speak"); const one = Date.now() - t;
+      const long = D.speak({ text: "This is a long sentence that must stop at once when somebody presses stop. ".repeat(10), lang: "en-US" }); await sl(1); const u = Date.now(); await D.stopSpeaking(); await slow(long, 10, "stop"); return { has: true, one, stop: Date.now() - u, hear: (await D.canHear({ lang: "en-US" })).ok }; });
+    say("reading voice", JSON.stringify(v)); assert.equal(await p.locator(".search button").count(), 0, "no microphone in the search box"); }
   adb("shell", "am", "force-stop", PKG); await wait(2);
 
   openWith("alpha.pdf"); p = await attach(); await p.waitForSelector("canvas[data-ready]"); await expect(top(p).locator(".bar h1")).toHaveText("alpha.pdf"); await wait(2); shot("02-open-with"); say("opens a PDF from another app");
