@@ -72,7 +72,10 @@ jobs:
       - name: Use it on an iPhone and an iPad
         run: |
           mkdir -p shots samples; APP="$PWD/ios/App/build/Build/Products/Debug-iphonesimulator/App.app"
-          brew install -q qpdf poppler coreutils > /dev/null; pip3 install -q --break-system-packages reportlab pillow "pypdf[crypto]"; python3 tests/make_samples.py samples
+          A=$([ "$(uname -m)" = arm64 ] && echo osx-arm64 || echo osx-64); curl -fsSL "https://micro.mamba.pm/api/micromamba/$A/latest" | tar xj bin/micromamba
+          ./bin/micromamba create -q -y -r "$PWD/mm" -n t -c conda-forge qpdf poppler coreutils > /dev/null # ready-made programs; brew builds them itself on Intel Macs (40 minutes)
+          mkdir -p tb; for x in qpdf pdfinfo pdftotext pdftoppm pdfimages pdffonts timeout; do if [ -e "mm/envs/t/bin/$x" ]; then ln -s "$PWD/mm/envs/t/bin/$x" tb/; fi; done; export PATH="$PWD/tb:$PATH"; which timeout qpdf pdfinfo
+           pip3 install -q --break-system-packages reportlab pillow "pypdf[crypto]"; python3 tests/make_samples.py samples
           ls -d "$APP"/*.lproj | wc -l; plutil -p "$APP/ar.lproj/InfoPlist.strings"
           # the store build: what Apple reads when it is uploaded
           R=ios/App/build/Build/Products/Release-iphoneos/App.app; plutil -p $R/Info.plist | grep -E "DTSDKName|DTXcode |MinimumOS|ShortVersion|CFBundleVersion|UIDeviceFamily|CFBundleIcon"; ls $R; find $R -name "PrivacyInfo.xcprivacy"; du -sh $R; ls $R/Frameworks 2>/dev/null || true
